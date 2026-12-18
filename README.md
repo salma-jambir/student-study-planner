@@ -1,34 +1,46 @@
-# StudyBloom — Student Study Planner
+# StudyBloom 2.0 — Student Study Planner
 
-A responsive student study planner built with HTML, CSS, and vanilla JavaScript. StudyBloom helps learners organize assignments, track deadlines, manage subjects, and celebrate progress.
+A responsive, pastel-inspired study planner built with HTML, CSS, and vanilla JavaScript. No build tools or framework are required.
 
 ## Features
-- Add, complete, filter, and delete study tasks
+- Add, edit, complete, filter, search, and delete study tasks
 - Set a subject, due date, and priority for each task
-- View task totals, completed tasks, upcoming deadlines, and progress
-- Add custom subjects
-- Save tasks and subjects in the browser with `localStorage`
-- Responsive layout for desktop and mobile screens
-- Purple-and-white visual theme
+- Dashboard statistics for total tasks, completed tasks, upcoming deadlines, and overall progress
+- Add and remove custom subjects
+- Monthly calendar with task-deadline indicators and selected-day details
+- 25-minute focus timer with pause, resume, and reset
+- Light and dark themes
+- Export and import a JSON backup of tasks and subjects
+- Saves data in browser `localStorage`
+- Responsive layout for desktop, tablet, and mobile
 
 ## Getting started
 1. Download or clone this repository.
-2. Open `index.html` in a modern browser.
-3. Add a task and start planning.
+2. Keep the folder structure intact.
+3. Open `index.html` in a modern browser.
+4. Add a task and start planning.
 
-No build tools or dependencies are required.
+No installation, build tools, or dependencies are required. Google Fonts are loaded online; system fonts will be used if unavailable.
+
+## Project structure
+```text
+student-study-planner/
+├── index.html
+├── README.md
+├── css/
+│   └── styles.css
+└── js/
+    └── app.js
+```
 
 ## Built with
 - HTML5
 - CSS3
 - JavaScript (ES6)
-- Browser localStorage
+- Browser `localStorage`
 
-## Future improvements
-- Calendar view
-- Search and sort tasks
-- Export and import study plans
-- Optional cloud synchronization
+## Data and privacy
+Tasks and subjects are stored locally in the browser on the device being used. They are not automatically synchronized between devices. Use **Export my data** to download a backup and **Import backup** to restore it.
 
 ## Author
 Salma Mohamoud — [GitHub](https://github.com/salma-jambir)

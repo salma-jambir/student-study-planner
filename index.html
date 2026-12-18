@@ -1,110 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A clean, friendly study planner to organize subjects, assignments, and study goals.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyBloom — a calm, friendly space to plan your studies and make progress.">
+  <meta name="theme-color" content="#f7f3ff">
   <title>StudyBloom — Student Study Planner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" aria-label="StudyBloom home">
-        <span class="brand-mark">✿</span><span>StudyBloom</span>
-      </a>
-      <p class="side-label">WORKSPACE</p>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a class="nav-link active" href="#dashboard"><span>▦</span> Dashboard</a>
-        <a class="nav-link" href="#tasks"><span>☷</span> My tasks</a>
-        <a class="nav-link" href="#subjects"><span>▤</span> Subjects</a>
-      </nav>
-      <div class="sidebar-card">
-        <div class="sparkle">✦</div>
-        <strong>Small steps add up.</strong>
-        <p>Make a little progress today and your future self will thank you.</p>
-      </div>
-      <div class="profile">
-        <div class="avatar">S</div>
-        <div><strong>My study space</strong><small>Keep growing ✨</small></div>
-      </div>
-    </aside>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">✿</span><span>StudyBloom</span></a>
+    <p class="side-label">WORKSPACE</p>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-link active" href="#dashboard">▦ <span>Dashboard</span></a>
+      <a class="nav-link" href="#tasks">☷ <span>My tasks</span></a>
+      <a class="nav-link" href="#calendar">▦ <span>Calendar</span></a>
+      <a class="nav-link" href="#subjects">▤ <span>Subjects</span></a>
+      <a class="nav-link" href="#focus">◷ <span>Focus timer</span></a>
+    </nav>
+    <div class="sidebar-card"><div class="sparkle">✦</div><strong>Small steps add up.</strong><p>Make a little progress today and your future self will thank you.</p></div>
+    <div class="sidebar-bottom">
+      <button class="text-button" id="export-btn" type="button">↓ Export my data</button>
+      <label class="text-button import-label" for="import-file">↑ Import backup<input id="import-file" type="file" accept="application/json"></label>
+      <div class="profile"><div class="avatar">S</div><div><strong>My study space</strong><small>Keep growing ✨</small></div></div>
+    </div>
+  </aside>
 
-    <main class="main-content" id="dashboard">
-      <header class="topbar">
-        <div>
-          <p class="eyebrow" id="today-label">YOUR LEARNING SPACE</p>
-          <h1>Good day! <span class="wave">✦</span></h1>
-          <p class="subtitle">A little planning goes a long way. What will you learn today?</p>
-        </div>
-        <button class="primary-btn" id="open-task-modal">＋ Add a task</button>
-      </header>
+  <main class="main-content" id="dashboard">
+    <header class="topbar">
+      <div><p class="eyebrow" id="today-label">YOUR LEARNING SPACE</p><h1>Good day! <span class="wave">✦</span></h1><p class="subtitle">A little planning goes a long way. What will you learn today?</p></div>
+      <div class="top-actions"><button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">☾</button><button class="primary-btn" id="open-task-modal" type="button">＋ Add a task</button></div>
+    </header>
 
-      <section class="stats-grid" aria-label="Study summary">
-        <article class="stat-card lilac">
-          <div class="stat-icon">☷</div><p>Total tasks</p><strong id="total-count">0</strong><small>On your study list</small>
-        </article>
-        <article class="stat-card pink">
-          <div class="stat-icon">✓</div><p>Completed</p><strong id="completed-count">0</strong><small>Look at you go!</small>
-        </article>
-        <article class="stat-card blue">
-          <div class="stat-icon">◷</div><p>Due soon</p><strong id="due-count">0</strong><small>Next 7 days</small>
-        </article>
-        <article class="stat-card mint">
-          <div class="stat-icon">✧</div><p>Progress</p><strong id="progress-value">0%</strong><small>Keep your momentum</small>
-        </article>
+    <section class="stats-grid" aria-label="Study summary">
+      <article class="stat-card lilac"><div class="stat-icon">☷</div><p>Total tasks</p><strong id="total-count">0</strong><small>On your study list</small></article>
+      <article class="stat-card pink"><div class="stat-icon">✓</div><p>Completed</p><strong id="completed-count">0</strong><small>Look at you go!</small></article>
+      <article class="stat-card blue"><div class="stat-icon">◷</div><p>Due soon</p><strong id="due-count">0</strong><small>Next 7 days</small></article>
+      <article class="stat-card mint"><div class="stat-icon">✧</div><p>Progress</p><strong id="progress-value">0%</strong><small>Keep your momentum</small></article>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel tasks-panel" id="tasks">
+        <div class="panel-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>My tasks</h2></div><button class="secondary-btn small" id="clear-completed" type="button">Clear completed</button></div>
+        <div class="task-tools"><input id="task-search" type="search" placeholder="Search tasks or subjects…" aria-label="Search tasks"><select id="task-filter" aria-label="Filter tasks"><option value="all">All tasks</option><option value="active">To do</option><option value="completed">Completed</option><option value="overdue">Overdue</option></select><select id="priority-filter" aria-label="Filter by priority"><option value="all">All priorities</option><option value="High">High priority</option><option value="Normal">Normal priority</option><option value="Low">Low priority</option></select></div>
+        <div class="task-list" id="task-list"><div class="empty-state"><span>✿</span><strong>Your study list is waiting</strong><p>Add your first task to get started.</p></div></div>
       </section>
 
-      <section class="content-grid">
-        <div class="panel tasks-panel" id="tasks">
-          <div class="panel-heading">
-            <div><p class="eyebrow">STAY ON TRACK</p><h2>My tasks</h2></div>
-            <label class="filter-wrap"><span class="sr-only">Filter tasks</span>
-              <select id="task-filter"><option value="all">All tasks</option><option value="active">To do</option><option value="completed">Completed</option></select>
-            </label>
-          </div>
-          <div class="task-list" id="task-list">
-            <div class="empty-state"><span>✿</span><strong>Your study list is waiting</strong><p>Add your first task to get started.</p></div>
-          </div>
-        </div>
-
-        <div class="right-column">
-          <section class="panel progress-panel">
-            <p class="eyebrow">YOUR MOMENTUM</p><h2>Weekly progress</h2>
-            <div class="progress-ring" id="progress-ring"><div><strong id="ring-value">0%</strong><small>completed</small></div></div>
-            <p class="progress-note">Every task you finish is a step forward. Keep going!</p>
-          </section>
-          <section class="panel subjects-panel" id="subjects">
-            <div class="panel-heading compact"><div><p class="eyebrow">LEARNING AREAS</p><h2>My subjects</h2></div></div>
-            <form id="subject-form" class="subject-form">
-              <input id="subject-name" type="text" maxlength="28" placeholder="Add a subject..." aria-label="New subject" required>
-              <button type="submit" aria-label="Add subject">＋</button>
-            </form>
-            <div class="subject-list" id="subject-list">
-              <span class="subject-chip">Web Development</span><span class="subject-chip">Mathematics</span><span class="subject-chip">English</span>
-            </div>
-          </section>
-        </div>
-      </section>
-      <footer>Made for curious minds <span>✿</span> StudyBloom</footer>
-    </main>
-  </div>
-
-  <dialog id="task-dialog" class="task-dialog">
-    <form id="task-form" method="dialog">
-      <div class="dialog-heading"><div><p class="eyebrow">PLAN YOUR NEXT STEP</p><h2>Add a task</h2></div><button class="icon-btn" type="button" id="close-modal" aria-label="Close">×</button></div>
-      <label>Task title<input id="task-title" type="text" maxlength="80" placeholder="e.g. Review JavaScript functions" required></label>
-      <div class="form-row">
-        <label>Subject<input id="task-subject" type="text" maxlength="28" placeholder="e.g. Web Development"></label>
-        <label>Due date<input id="task-date" type="date"></label>
+      <div class="right-column">
+        <section class="panel progress-panel"><p class="eyebrow">YOUR MOMENTUM</p><h2>Overall progress</h2><div class="progress-ring" id="progress-ring"><div><strong id="ring-value">0%</strong><small>completed</small></div></div><p class="progress-note" id="progress-note">Every task you finish is a step forward. Keep going!</p></section>
+        <section class="panel subjects-panel" id="subjects"><div class="panel-heading compact"><div><p class="eyebrow">LEARNING AREAS</p><h2>My subjects</h2></div></div><form id="subject-form" class="subject-form"><input id="subject-name" type="text" maxlength="28" placeholder="Add a subject…" aria-label="New subject" required><button type="submit" aria-label="Add subject">＋</button></form><div class="subject-list" id="subject-list"></div></section>
       </div>
-      <label>Priority<select id="task-priority"><option value="Normal">Normal</option><option value="High">High</option><option value="Low">Low</option></select></label>
-      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancel-modal">Cancel</button><button type="submit" class="primary-btn">Save task</button></div>
-    </form>
-  </dialog>
-  <script src="js/app.js"></script>
+    </section>
+
+    <section class="panel calendar-panel" id="calendar">
+      <div class="panel-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2>Study calendar</h2></div><div class="calendar-controls"><button class="icon-btn" id="prev-month" type="button" aria-label="Previous month">‹</button><strong id="month-label"></strong><button class="icon-btn" id="next-month" type="button" aria-label="Next month">›</button></div></div>
+      <div class="calendar-grid" id="calendar-grid"></div>
+      <p class="calendar-hint">Dates with a dot have a task deadline. Select a date to see its tasks.</p>
+      <div id="calendar-detail" class="calendar-detail" aria-live="polite"></div>
+    </section>
+
+    <section class="panel focus-panel" id="focus">
+      <div><p class="eyebrow">ONE THING AT A TIME</p><h2>Focus session</h2><p class="subtitle">Take a calm 25-minute step toward your goals.</p></div>
+      <div class="timer-area"><div class="timer-display" id="timer-display" aria-live="off">25:00</div><div class="timer-actions"><button class="primary-btn" id="timer-start" type="button">Start focus</button><button class="secondary-btn" id="timer-reset" type="button">Reset</button></div><p class="timer-status" id="timer-status" aria-live="polite">Ready when you are.</p></div>
+    </section>
+    <footer>Made for curious minds <span>✿</span> StudyBloom 2.0</footer>
+  </main>
+</div>
+
+<dialog id="task-dialog" class="task-dialog">
+  <form id="task-form">
+    <div class="dialog-heading"><div><p class="eyebrow">PLAN YOUR NEXT STEP</p><h2 id="dialog-title">Add a task</h2></div><button class="icon-btn" type="button" id="close-modal" aria-label="Close">×</button></div>
+    <label>Task title<input id="task-title" type="text" maxlength="80" placeholder="e.g. Review JavaScript functions" required></label>
+    <div class="form-row"><label>Subject<input id="task-subject" type="text" maxlength="28" placeholder="e.g. Web Development" list="subject-options"></label><datalist id="subject-options"></datalist><label>Due date<input id="task-date" type="date"></label></div>
+    <label>Priority<select id="task-priority"><option value="Normal">Normal</option><option value="High">High</option><option value="Low">Low</option></select></label>
+    <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancel-modal">Cancel</button><button type="submit" class="primary-btn">Save task</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
